@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow_Semi_Condensed, IBM_Plex_Sans } from "next/font/google";
-import { headers } from "next/headers";
 import Script from "next/script";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const display = Barlow_Semi_Condensed({
@@ -18,48 +18,14 @@ const body = IBM_Plex_Sans({
   display: "swap",
 });
 
-const title = "The Panel Guys | Custom Cool Rooms & Freezers";
-const description =
-  "Custom commercial cool rooms, freezers and storage rooms. Design, construction, repairs and maintenance from Northland to Taupō.";
-
-export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = await headers();
-  const host =
-    requestHeaders.get("x-forwarded-host") ??
-    requestHeaders.get("host") ??
-    "thepanelguys.co.nz";
-  const protocol =
-    requestHeaders.get("x-forwarded-proto") ??
-    (host.includes("localhost") ? "http" : "https");
-
-  return {
-    metadataBase: new URL(`${protocol}://${host}`),
-    title: {
-      default: title,
-      template: "%s | The Panel Guys",
-    },
-    description,
-    openGraph: {
-      type: "website",
-      title,
-      description,
-      images: [
-        {
-          url: "/brand/the-panel-guys.png",
-          width: 1536,
-          height: 1024,
-          alt: "The Panel Guys Ltd — Chiller & Freezer Construction",
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: ["/brand/the-panel-guys.png"],
-    },
-  };
-}
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
+  },
+  ...(process.env.VERCEL_ENV === "preview" ? { robots: { index: false } } : {}),
+};
 
 export default function RootLayout({
   children,
@@ -67,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-NZ">
       <body className={`${body.variable} ${display.variable}`}>
         {children}
         <Script id="google-tag-init" strategy="afterInteractive">

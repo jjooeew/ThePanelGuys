@@ -5,6 +5,39 @@ import Navbar from "./components/Navbar";
 import { CAPABILITIES, CONTACT_INFO, ROUTES, TESTIMONIALS } from "./constants";
 import { getProjects } from "@/lib/projects";
 import type { Project, ProjectImage } from "@/lib/project-types";
+import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
+
+export const metadata = pageMetadata(
+  "/",
+  "Commercial Cool Room & Freezer Builders",
+  "Custom commercial cool rooms, freezer rooms, chillers and insulated storage. Construction, repairs and maintenance from Northland to Taupō.",
+);
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      legalName: "The Panel Guys Ltd",
+      url: SITE_URL,
+      logo: `${SITE_URL}/brand/the-panel-guys.png`,
+      description: metadata.description,
+      telephone: CONTACT_INFO.PHONE.replace(/\s/g, "").replace(/^0/, "+64"),
+      email: CONTACT_INFO.EMAIL,
+      areaServed: ["Northland", "Auckland", "Waikato", "Taupō"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      inLanguage: "en-NZ",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
+};
 
 const testimonial = TESTIMONIALS[0];
 
@@ -45,6 +78,12 @@ export default function Home() {
 
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <Navbar />
 
       <section className="border-b panel-rule pt-32 sm:pt-36 lg:pt-40">
@@ -58,8 +97,9 @@ export default function Home() {
               Custom cool rooms & freezers, built precisely.
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-8 text-graphite/72 md:text-xl">
-              We design and construct commercial cool rooms and freezers, with
-              repairs and maintenance available from {CONTACT_INFO.SERVICE_AREA}.
+              We design, build and install commercial cool rooms, freezer rooms
+              and chillers. We also repair and maintain insulated enclosures from
+              Northland through Auckland and Waikato to Taupō.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
               <Link
@@ -202,13 +242,13 @@ export default function Home() {
             <div className="md:col-span-7">
               <p className="eyebrow mb-5 text-stainless">Capabilities</p>
               <h2 id="capabilities-heading" className="text-balance max-w-[11ch] text-5xl leading-[0.95] md:text-7xl">
-                From a custom build to ongoing care.
+                Cool room construction & repairs.
               </h2>
             </div>
             <p className="max-w-md self-end text-lg leading-8 text-panel-white/65 md:col-span-5">
-              Cool rooms, freezers and storage rooms for commercial clients.
-              We build new spaces and carry out repairs and maintenance on
-              existing enclosures, from {CONTACT_INFO.SERVICE_AREA}.
+              Insulated panel installation for commercial cool rooms, freezers
+              and storage rooms. We build new spaces and carry out repairs and
+              maintenance on existing enclosures, from {CONTACT_INFO.SERVICE_AREA}.
             </p>
           </header>
 
@@ -216,7 +256,8 @@ export default function Home() {
             {CAPABILITIES.map((capability) => (
               <div
                 key={capability.id}
-                className="grid gap-5 border-t border-white/20 py-8 md:grid-cols-12 md:items-start md:py-10"
+                id={capability.id}
+                className="grid scroll-mt-36 gap-5 border-t border-white/20 py-8 md:grid-cols-12 md:items-start md:py-10"
               >
                 <span className="font-display text-sm font-semibold text-stainless md:col-span-1">
                   {capability.number}

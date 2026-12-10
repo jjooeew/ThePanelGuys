@@ -1,17 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
 
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import { getProjects } from "@/lib/projects";
 import type { Project, ProjectImage } from "@/lib/project-types";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Completed Work",
-  description:
-    "Explore completed commercial cool-room and insulated-panel environments by The Panel Guys.",
-};
+export const metadata = pageMetadata(
+  "/projects",
+  "Commercial Cool Room & Panel Projects",
+  "Explore completed commercial cool rooms, freezer and insulated panel projects across Auckland, including food distribution, breweries and healthcare facilities.",
+);
 
 function getProjectCaption(project: Project) {
   return [project.category, project.location].filter(Boolean).join(" / ");
@@ -35,7 +35,7 @@ export default function Projects() {
             </p>
             <div className="col-span-4 lg:col-span-8 lg:col-start-5">
               <h1 className="max-w-4xl font-display text-[clamp(3.25rem,7.5vw,7rem)] font-semibold leading-[0.88] tracking-[-0.035em]">
-                Selected environments
+                Completed cool room & panel projects
               </h1>
               <p className="mt-8 max-w-2xl text-lg leading-8 text-[#11161a]/70 sm:text-xl">
                 A photographic index of completed cool-room and insulated-panel

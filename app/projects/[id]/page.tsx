@@ -7,10 +7,17 @@ import Footer from "@/app/components/Footer";
 import Navbar from "@/app/components/Navbar";
 import { getProject, getProjects } from "@/lib/projects";
 import type { Project } from "@/lib/project-types";
+import { pageMetadata, SITE_URL } from "@/lib/seo";
 
 type ProjectPageProps = {
   params: Promise<{ id: string }>;
 };
+
+export function generateStaticParams() {
+  return getProjects()
+    .filter((project) => project.image !== null)
+    .map((project) => ({ id: String(project.id) }));
+}
 
 function parseProjectId(id: string) {
   const projectId = Number(id);
@@ -34,10 +41,13 @@ export async function generateMetadata({
     return { title: "Project not found" };
   }
 
-  return {
-    title: project.title,
-    description: project.description,
-  };
+  const { image } = project;
+  return pageMetadata(
+    `/projects/${project.id}`,
+    `${project.title} – ${project.category}`,
+    `${project.description} Completed insulated panel project in ${project.location}.`,
+    { url: image.src, width: image.width, height: image.height, alt: image.alt },
+  );
 }
 
 export default async function ProjectDetail({ params }: ProjectPageProps) {
@@ -64,12 +74,26 @@ export default async function ProjectDetail({ params }: ProjectPageProps) {
       images.findIndex((candidate) => candidate.src === image.src) === index,
   );
   const showProjectNavigation = projectIndex >= 0 && visibleProjects.length > 1;
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Work", item: `${SITE_URL}/projects` },
+      { "@type": "ListItem", position: 2, name: project.title },
+    ],
+  };
 
   return (
     <div className="min-h-screen bg-[#f2f4f2] text-[#11161a]">
       <Navbar />
 
       <main>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c"),
+          }}
+        />
         <div className="border-b border-[#11161a]/25 pt-32 sm:pt-36">
           <div className="mx-auto max-w-[1440px] px-5 py-5 sm:px-8 lg:px-12">
             <nav aria-label="Breadcrumb">

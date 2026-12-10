@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Discuss a Project",
-  description:
-    "Discuss custom commercial cool rooms, freezers, storage rooms, repairs and maintenance with The Panel Guys. Serving Northland to Taupō.",
-};
+export const metadata = pageMetadata(
+  "/contact",
+  "Request a Cool Room or Freezer Quote",
+  "Request a quote for commercial cool room construction, insulated panel installation, freezer enclosures, repairs or maintenance. Northland to Taupō.",
+);
 
 export default function ContactLayout({
   children,
